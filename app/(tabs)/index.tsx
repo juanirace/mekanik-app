@@ -1,30 +1,32 @@
 import { router } from "expo-router";
 import { ScrollView, Text, View } from "react-native";
 
-import Header from "../../components/Header";
-import MenuCard from "../../components/MenuCard";
-import ProCard from "../../components/ProCard";
-import PromoCard from "../../components/PromoCard";
-import SearchBar from "../../components/SearchBar";
+import Hero from "@/components/home/Hero";
+import MenuCard from "@/components/MenuCard";
+import ProCard from "@/components/ProCard";
+import PromoCard from "@/components/PromoCard";
+import SearchBar from "@/components/SearchBar";
+import { Colors } from "@/constants/colors";
+import { Spacing } from "@/constants/spacing";
 
 export default function HomeScreen() {
   return (
     <ScrollView
       style={{
         flex: 1,
-        backgroundColor: "#111111",
+        backgroundColor: Colors.background,
       }}
       contentContainerStyle={{
-        padding: 20,
-        paddingTop: 30,
-        paddingBottom: 40,
+        paddingHorizontal: Spacing.lg,
+        paddingTop: Spacing.xl,
+        paddingBottom: Spacing.xxl,
       }}
     >
-      <Header />
+      <Hero />
 
       <Text
         style={{
-          color: "white",
+          color: Colors.text,
           fontSize: 30,
           fontWeight: "700",
           marginBottom: 5,
@@ -35,7 +37,7 @@ export default function HomeScreen() {
 
       <Text
         style={{
-          color: "#999",
+          color: Colors.textSecondary,
           fontSize: 17,
           marginBottom: 20,
         }}
@@ -64,6 +66,7 @@ export default function HomeScreen() {
           icon="car-sport"
           titulo="Diagnóstico"
           subtitulo="Paso a paso"
+          onPress={() => router.push("/diagnostico")}
         />
 
         <MenuCard
@@ -93,7 +96,7 @@ export default function HomeScreen() {
 
       <View
         style={{
-          marginTop: 30,
+          marginTop: Spacing.xl,
         }}
       >
         <PromoCard />
@@ -101,7 +104,7 @@ export default function HomeScreen() {
 
       <View
         style={{
-          marginTop: 20,
+          marginTop: Spacing.lg,
         }}
       >
         <ProCard />
@@ -109,10 +112,10 @@ export default function HomeScreen() {
 
       <Text
         style={{
-          color: "#555",
+          color: Colors.textMuted,
           textAlign: "center",
-          marginTop: 30,
-          marginBottom: 20,
+          marginTop: Spacing.xl,
+          marginBottom: Spacing.lg,
         }}
       >
         MEKANIK • Versión 0.2
