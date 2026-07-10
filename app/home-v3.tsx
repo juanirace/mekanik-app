@@ -1,25 +1,50 @@
 import React from "react";
-import { ScrollView, StyleSheet } from "react-native";
+import {
+  ImageBackground,
+  ScrollView,
+  StyleSheet,
+} from "react-native";
 
-import Header from "../components/homev3/Header";
+import MenuGrid from "../components/homev3/MenuGrid";
+import NewsCard from "../components/homev3/NewsCard";
+import SearchBar from "../components/homev3/SearchBar";
+import Stats from "../components/homev3/Stats";
 
 export default function HomeV3() {
   return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.content}
+    <ImageBackground
+      source={require("../assets/images/hero.png")}
+      resizeMode="cover"
+      style={styles.background}
     >
-      <Header />
-    </ScrollView>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.content}
+      >
+        <SearchBar />
+
+        <Stats />
+
+        <MenuGrid />
+
+        <NewsCard />
+      </ScrollView>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  background: {
     flex: 1,
-    backgroundColor: "#090909",
+    backgroundColor: "#000",
   },
+
   content: {
-    padding: 20,
+    paddingHorizontal: 20,
+
+    // Empieza debajo de la moto
+    paddingTop: 560,
+
+    paddingBottom: 80,
   },
 });

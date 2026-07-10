@@ -1,33 +1,52 @@
+import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
-function Item({
-  value,
-  label,
-}: {
-  value: string;
-  label: string;
-}) {
-  return (
-    <View style={styles.item}>
-      <Text style={styles.value}>
-        {value}
-      </Text>
-
-      <Text style={styles.label}>
-        {label}
-      </Text>
-    </View>
-  );
-}
-
 export default function Stats() {
+  const items = [
+    {
+      icon: "car-sport",
+      value: "5.382",
+      label: "Fallas",
+    },
+    {
+      icon: "bicycle",
+      value: "124",
+      label: "Modelos",
+    },
+    {
+      icon: "book",
+      value: "31",
+      label: "Manuales",
+    },
+    {
+      icon: "calculator",
+      value: "250",
+      label: "Cálculos",
+    },
+  ];
+
   return (
     <View style={styles.container}>
-      <Item value="5.382" label="Fallas" />
-      <Item value="124" label="Modelos" />
-      <Item value="31" label="Marcas" />
-      <Item value="250+" label="Herramientas" />
+      {items.map((item, index) => (
+        <React.Fragment key={index}>
+          <View style={styles.item}>
+            <Ionicons
+              name={item.icon as any}
+              size={28}
+              color="#E10600"
+            />
+
+            <Text style={styles.value}>{item.value}</Text>
+
+            <Text style={styles.label}>{item.label}</Text>
+          </View>
+
+          {index !== items.length - 1 && (
+            <View style={styles.separator} />
+          )}
+        </React.Fragment>
+      ))}
     </View>
   );
 }
@@ -35,28 +54,52 @@ export default function Stats() {
 const styles = StyleSheet.create({
   container: {
     marginTop: 18,
-    backgroundColor: "#141416",
+    backgroundColor: "rgba(20,20,20,0.90)",
+
     borderRadius: 22,
+
     borderWidth: 1,
-    borderColor: "#2A2A2A",
+    borderColor: "#2C2C2C",
+
     flexDirection: "row",
-    justifyContent: "space-around",
-    paddingVertical: 22,
+    alignItems: "center",
+
+    paddingVertical: 18,
+
+    shadowColor: "#000",
+    shadowOpacity: 0.45,
+    shadowRadius: 18,
+    shadowOffset: {
+      width: 0,
+      height: 10,
+    },
+
+    elevation: 12,
   },
 
   item: {
+    flex: 1,
     alignItems: "center",
+  },
+
+  separator: {
+    width: 1,
+    height: 60,
+    backgroundColor: "#333",
   },
 
   value: {
     color: "#FFFFFF",
-    fontSize: 24,
+    fontSize: 18,
     fontWeight: "800",
+    marginTop: 8,
   },
 
   label: {
-    color: "#8B8B8B",
-    marginTop: 6,
-    fontSize: 13,
+    color: "#B0B0B0",
+    fontSize: 12,
+    marginTop: 4,
+    textTransform: "uppercase",
+    letterSpacing: 0.6,
   },
 });
