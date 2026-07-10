@@ -1,37 +1,65 @@
 import { Ionicons } from "@expo/vector-icons";
-import { TextInput, View } from "react-native";
+import { StyleSheet, TextInput, View } from "react-native";
 
 export default function SearchBar() {
   return (
-    <View
-      style={{
-        backgroundColor: "#1A1A1A",
-        borderRadius: 20,
-        flexDirection: "row",
-        alignItems: "center",
-        paddingHorizontal: 18,
-        paddingVertical: 14,
-        marginBottom: 25,
-        borderWidth: 1,
-        borderColor: "#2B2B2B",
-      }}
-    >
+    <View style={styles.container}>
       <Ionicons
         name="search"
-        size={24}
+        size={22}
         color="#E10600"
       />
 
       <TextInput
         placeholder="Buscar falla, código o síntoma..."
-        placeholderTextColor="#777"
-        style={{
-          flex: 1,
-          color: "white",
-          fontSize: 17,
-          marginLeft: 12,
-        }}
+        placeholderTextColor="#6F6F6F"
+        style={styles.input}
+        returnKeyType="search"
       />
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+    alignItems: "center",
+
+    backgroundColor: "#191919",
+
+    borderRadius: 18,
+
+    borderWidth: 1,
+    borderColor: "#2D2D2D",
+
+    paddingHorizontal: 18,
+
+    height: 58,
+
+    marginBottom: 22,
+
+    shadowColor: "#000",
+    shadowOpacity: 0.18,
+    shadowRadius: 10,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+
+    elevation: 4,
+  },
+
+  input: {
+    flex: 1,
+
+    marginLeft: 14,
+
+    color: "#FFFFFF",
+
+    fontSize: 16,
+
+    fontWeight: "500",
+
+    letterSpacing: 0.2,
+  },
+});

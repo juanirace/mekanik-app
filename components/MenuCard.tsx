@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { Text, TouchableOpacity } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 type Props = {
   icon: keyof typeof Ionicons.glyphMap;
@@ -15,45 +15,89 @@ export default function MenuCard({
   onPress,
 }: Props) {
   return (
-    <TouchableOpacity
+    <Pressable
       onPress={onPress}
-      style={{
-        backgroundColor: "#1A1A1A",
-        borderRadius: 22,
-        padding: 18,
-        width: "48%",
-        marginBottom: 15,
-        borderWidth: 1,
-        borderColor: "#2B2B2B",
-      }}
+      android_ripple={{ color: "#2A2A2A" }}
+      style={({ pressed }) => [
+        styles.card,
+        pressed && styles.cardPressed,
+      ]}
     >
-      <Ionicons
-        name={icon}
-        size={36}
-        color="#E10600"
-      />
+      <View style={styles.iconContainer}>
+        <Ionicons
+          name={icon}
+          size={34}
+          color="#E10600"
+        />
+      </View>
 
-      <Text
-        style={{
-          color: "white",
-          fontSize: 21,
-          fontWeight: "700",
-          marginTop: 15,
-        }}
-      >
+      <Text numberOfLines={2} style={styles.title}>
         {titulo}
       </Text>
 
-      <Text
-        style={{
-          color: "#9C9C9C",
-          marginTop: 8,
-          fontSize: 15,
-          lineHeight: 21,
-        }}
-      >
+      <Text numberOfLines={2} style={styles.subtitle}>
         {subtitulo}
       </Text>
-    </TouchableOpacity>
+    </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  card: {
+    width: "48%",
+    backgroundColor: "#1A1A1A",
+
+    borderRadius: 24,
+
+    paddingHorizontal: 20,
+    paddingVertical: 22,
+
+    marginBottom: 18,
+
+    borderWidth: 1,
+    borderColor: "#2D2D2D",
+
+    minHeight: 190,
+
+    justifyContent: "flex-start",
+
+    shadowColor: "#000",
+    shadowOpacity: 0.25,
+    shadowRadius: 12,
+    shadowOffset: {
+      width: 0,
+      height: 6,
+    },
+
+    elevation: 5,
+  },
+
+  cardPressed: {
+    opacity: 0.82,
+    transform: [{ scale: 0.98 }],
+  },
+
+  iconContainer: {
+    marginBottom: 18,
+  },
+
+  title: {
+    color: "#FFFFFF",
+
+    fontSize: 18,
+
+    fontWeight: "700",
+
+    lineHeight: 24,
+  },
+
+  subtitle: {
+    marginTop: 10,
+
+    color: "#8F8F8F",
+
+    fontSize: 15,
+
+    lineHeight: 22,
+  },
+});

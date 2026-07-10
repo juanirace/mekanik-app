@@ -1,9 +1,9 @@
 import { Image } from "expo-image";
 import {
-  StyleSheet,
-  Text,
-  View,
-  useWindowDimensions,
+    StyleSheet,
+    Text,
+    View,
+    useWindowDimensions,
 } from "react-native";
 
 import { Colors } from "@/constants/colors";
@@ -11,17 +11,16 @@ import { Radius } from "@/constants/radius";
 import { Spacing } from "@/constants/spacing";
 import { Typography } from "@/constants/typography";
 
-/** Proporción ajustada para enmarcar la moto (~65% del área visible). */
-const HERO_ASPECT = 0.5;
-const MIN_HERO_HEIGHT = 210;
-const MAX_HERO_HEIGHT = 320;
+const HERO_ASPECT = 0.58;
+const MIN_HERO_HEIGHT = 230;
+const MAX_HERO_HEIGHT = 360;
 
 export default function Hero() {
   const { width } = useWindowDimensions();
 
   const heroHeight = Math.min(
     MAX_HERO_HEIGHT,
-    Math.max(MIN_HERO_HEIGHT, Math.round(width * HERO_ASPECT)),
+    Math.max(MIN_HERO_HEIGHT, Math.round(width * HERO_ASPECT))
   );
 
   return (
@@ -31,16 +30,14 @@ export default function Hero() {
         style={styles.image}
         contentFit="cover"
         contentPosition="top"
-        transition={200}
-        accessibilityIgnoresInvertColors
+        transition={250}
       />
 
-      <View style={styles.overlayVeil} pointerEvents="none" />
-      <View style={styles.overlayFade} pointerEvents="none" />
-      <View style={styles.overlayScrim} pointerEvents="none" />
+      <View style={styles.overlayTop} />
+      <View style={styles.overlayBottom} />
 
       <View style={styles.content}>
-        <Text style={styles.logo} accessibilityRole="header">
+        <Text style={styles.logo}>
           MEKANIK
         </Text>
 
@@ -55,67 +52,73 @@ export default function Hero() {
 const styles = StyleSheet.create({
   container: {
     width: "100%",
-    borderRadius: Radius.lg,
     overflow: "hidden",
-    marginBottom: Spacing.lg,
+    borderRadius: Radius.xl,
     backgroundColor: Colors.background,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: Colors.border,
+    marginBottom: Spacing.xl,
   },
+
   image: {
     ...StyleSheet.absoluteFillObject,
     width: "100%",
     height: "100%",
   },
-  overlayVeil: {
+
+  overlayTop: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(11, 11, 11, 0.06)",
+    backgroundColor: "rgba(0,0,0,0.02)",
   },
-  overlayFade: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: "22%",
-    height: "18%",
-    backgroundColor: "rgba(11, 11, 11, 0.14)",
-  },
-  overlayScrim: {
+
+  overlayBottom: {
     position: "absolute",
     left: 0,
     right: 0,
     bottom: 0,
-    height: "28%",
-    backgroundColor: "rgba(11, 11, 11, 0.58)",
+    height: "34%",
+    backgroundColor: "rgba(0,0,0,0.58)",
   },
+
   content: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
+    flex: 1,
+    justifyContent: "flex-end",
     alignItems: "center",
     paddingHorizontal: Spacing.lg,
-    paddingBottom: Spacing.lg,
+    paddingBottom: Spacing.xl,
   },
+
   logo: {
     color: Colors.text,
-    fontSize: Typography.title,
-    fontWeight: "700",
-    letterSpacing: 4,
+    fontSize: Typography.title + 4,
+    fontWeight: "800",
+    letterSpacing: 2.2,
     textTransform: "uppercase",
-    textShadowColor: "rgba(0, 0, 0, 0.9)",
-    textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 10,
-  },
-  subtitle: {
-    color: Colors.primary,
-    fontSize: Typography.body,
-    fontWeight: "600",
-    letterSpacing: 0.3,
-    textAlign: "center",
-    marginTop: Spacing.xs,
-    maxWidth: 300,
-    textShadowColor: "rgba(0, 0, 0, 0.75)",
-    textShadowOffset: { width: 0, height: 1 },
+
+    textShadowColor: "rgba(0,0,0,0.85)",
+    textShadowOffset: {
+      width: 0,
+      height: 2,
+    },
     textShadowRadius: 6,
+  },
+
+  subtitle: {
+    marginTop: 6,
+
+    color: Colors.primary,
+
+    fontSize: Typography.body,
+
+    fontWeight: "500",
+
+    letterSpacing: 0.4,
+
+    textAlign: "center",
+
+    textShadowColor: "rgba(0,0,0,0.75)",
+    textShadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    textShadowRadius: 5,
   },
 });
